@@ -17,8 +17,9 @@ $source=[regex]::Replace($source,'(?s)(function Do-FullAudit \{\r?\n  \$ad=Need-
 if(-not $source.Contains('$ask=$global:FunctionalAuditAnswer')){ throw 'Audit dialog was not replaced in fixture.' }
 $probe=@'
 
+$global:FunctionalDefects=New-Object 'System.Collections.Generic.List[string]'
 function Assert-Functional($condition,[string]$name){
-  if(-not $condition){ throw "FAIL: $name" }
+  if(-not $condition){ [void]$global:FunctionalDefects.Add($name); Write-Output "FAIL: $name"; return }
   Write-Output "PASS: $name"
 }
 $ciRoot=$env:ProgramData
@@ -99,8 +100,18 @@ try{
     Assert-Functional ($null -eq (Read-RegistryValue $regPath 'Probe')) 'native registry helper removes only the isolated test value and verifies absence'
   }finally{ Remove-Item -LiteralPath $regPath -Recurse -Force -ErrorAction SilentlyContinue }
   $plain='NetTuner fixture – no VPN keys'
-  $encrypted=Protect-VpsConfig $plain
-  Assert-Functional ($encrypted.Length -gt 0 -and [Text.Encoding]::UTF8.GetString($encrypted) -ne $plain -and (Unprotect-VpsConfig $encrypted) -ceq $plain) 'real Windows DPAPI encrypts/decrypts dummy configuration'
+  try{
+    $encrypted=Protect-VpsConfig $plain
+    Assert-Functional ($encrypted.Length -gt 0 -and [Text.Encoding]::UTF8.GetString($encrypted) -ne $plain -and (Unprotect-VpsConfig $encrypted) -ceq $plain) 'real Windows DPAPI encrypts/decrypts dummy configuration'
+  }catch{
+    $defect='RC4 DPAPI import fails in fresh Windows PowerShell: '+$_.Exception.Message
+    [void]$global:FunctionalDefects.Add($defect); Write-Output "FAIL: $defect"
+    try{
+      Add-Type -AssemblyName System.Security -ErrorAction Stop
+      $verified=Protect-VpsConfig $plain
+      if((Unprotect-VpsConfig $verified) -ceq $plain){ 'DIAG: explicitly loading System.Security restores dummy DPAPI round trip; RC4 binary unchanged' }
+    }catch{ 'LIMIT: DPAPI still not available with the assembly loaded.' }
+  }
   $sampleTask='NetTunerCI-'+[guid]::NewGuid().ToString('N')
   $bgTask=$sampleTask; $bgScriptText='exit 0'
   $priorTask=$null
@@ -146,8 +157,11 @@ try{
     if($button.Count -ne 1 -and $a[2] -eq 'Do-Apply'){ $button=@($btnApply) }
     if($button.Count -ne 1 -and $a[2] -eq 'Do-Restore' -and $a[0] -eq 'tune'){ $button=@($btnRest) }
     Assert-Functional ($button.Count -eq 1) "control present: $($a[0]) / $($a[2])"
-    Invoke-Click $button[0]
-    Assert-Functional ($global:FunctionalHits.Count -eq 1 -and $global:FunctionalHits[0] -eq $a[2]) "actual WinForms action dispatch, command mocked: $($a[0]) / $($a[2])"
+    if($button.Count -eq 1){
+      try{ Invoke-Click $button[0] }
+      catch{ $errorLabel="WinForms action threw: $($a[2]): $($_.Exception.Message)"; [void]$global:FunctionalDefects.Add($errorLabel); Write-Output "FAIL: $errorLabel" }
+      Assert-Functional ($global:FunctionalHits.Count -eq 1 -and $global:FunctionalHits[0] -eq $a[2]) "actual WinForms action dispatch, command mocked: $($a[0]) / $($a[2])"
+    }
   }
   $global:FunctionalHits.Clear()
   $audit=@($pages['tools'].Controls | Where-Object Text -eq 'ЗАПУСТИТЬ ПОЛНЫЙ АУДИТ СЕТИ')
@@ -165,6 +179,7 @@ try{
   Assert-Functional (-not (Invoke-NetworkReset) -and $global:FunctionalHits.Count -eq 0) 'network reset path respects a denied mutation guard'
   Invoke-Click $btnStop
   Assert-Functional $global:stop 'stop button sets the cooperative cancellation flag'
+  if($global:FunctionalDefects.Count){ throw ('Functional probe complete with ' + $global:FunctionalDefects.Count + ' failed checks.') }
   'PASS: functional probe complete'
 }finally{ $form.Dispose() }
 '@
