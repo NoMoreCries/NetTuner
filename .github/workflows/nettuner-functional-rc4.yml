@@ -19,7 +19,7 @@ jobs:
           Invoke-WebRequest -Uri 'https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc4/NetTuner3.v3.5.1-rc4.zip' -OutFile $archive
           Invoke-WebRequest -Uri ('https://raw.githubusercontent.com/NoMoreCries/NetTuner/' + $env:GITHUB_SHA + '/tests/Test-NetTuner-RC4Full.ps1') -OutFile $test
           if ((Get-FileHash $archive).Hash.ToLowerInvariant() -ne '8b29b15d0f371fe8293de2c690975b7e5a5d0956907aa45dfe2f971d6ddeeb3d') { throw 'Unexpected release digest' }
-          if ((Get-FileHash $test).Hash.ToLowerInvariant() -ne 'c8623a60a82b52d5cedcf1ebbb123b288a83b4ca1cf46d0efa9d1a1c786c3afb') { throw 'Unexpected test digest' }
+          if ((Get-FileHash $test).Hash.ToLowerInvariant() -ne 'c244403b51af326a05fc171200ef7154e12d206465998bbf4a71833f27819bf4') { throw 'Unexpected test digest' }
           Expand-Archive -LiteralPath $archive -DestinationPath $root
       - name: Run WinForms, local network and reporting checks
         shell: powershell
