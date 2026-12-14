@@ -1,0 +1,40 @@
+name: NetTuner RC4 functional Windows
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  functional:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and verify the exact released package and test harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP 'nettuner-functional'
+          $null = New-Item -ItemType Directory -Path $root
+          $archive = Join-Path $root 'release.zip'
+          $test = Join-Path $root 'Test-NetTuner-RC4Full.ps1'
+          if ($env:GITHUB_SHA -notmatch '^[0-9a-f]{40}$') { throw 'Unexpected revision' }
+          Invoke-WebRequest -Uri 'https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc4/NetTuner3.v3.5.1-rc4.zip' -OutFile $archive
+          Invoke-WebRequest -Uri ('https://raw.githubusercontent.com/NoMoreCries/NetTuner/' + $env:GITHUB_SHA + '/tests/Test-NetTuner-RC4Full.ps1') -OutFile $test
+          if ((Get-FileHash $archive).Hash.ToLowerInvariant() -ne '8b29b15d0f371fe8293de2c690975b7e5a5d0956907aa45dfe2f971d6ddeeb3d') { throw 'Unexpected release digest' }
+          if ((Get-FileHash $test).Hash.ToLowerInvariant() -ne 'c8623a60a82b52d5cedcf1ebbb123b288a83b4ca1cf46d0efa9d1a1c786c3afb') { throw 'Unexpected test digest' }
+          Expand-Archive -LiteralPath $archive -DestinationPath $root
+      - name: Run WinForms, local network and reporting checks
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'Expected Windows PowerShell 5.1' }
+          $root = Join-Path $env:RUNNER_TEMP 'nettuner-functional'
+          & (Join-Path $root 'Test-NetTuner-RC4Full.ps1') -Path (Join-Path $root 'NetTuner3_Ultimate.bat')
+      - name: Repeat released navigation and rollback tests
+        if: always()
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP 'nettuner-functional'
+          $archive = Join-Path $root 'release.zip'
+          if (-not (Test-Path -LiteralPath $archive) -or (Get-FileHash $archive).Hash.ToLowerInvariant() -ne '8b29b15d0f371fe8293de2c690975b7e5a5d0956907aa45dfe2f971d6ddeeb3d') { throw 'Verified release package unavailable' }
+          & (Join-Path $root 'Test-LauncherNavigation.ps1')
+          & (Join-Path $root 'Test-TrackedRollback.ps1')
