@@ -11,11 +11,11 @@
 | Версия | Кому подойдёт | Скачать |
 | --- | --- | --- |
 | **3.5 · основной релиз** | Для знакомства с проектом и диагностики. Начни с замера без изменений. | [ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/zxc/NetTuner3.v3.5.zip) · [Релиз](https://github.com/NoMoreCries/NetTuner/releases/tag/zxc) |
-| **3.5.1 RC3 · предварительный релиз** | Для тестирования на отдельной Windows-машине или ВМ со снимком. Добавлен выборочный откат по журналу. Настройка QoS в RC3 отключена. | [ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc3/NetTuner3.v3.5.1-rc3.zip) · [Релиз](https://github.com/NoMoreCries/NetTuner/releases/tag/v3.5.1-rc3) |
+| **3.5.1 RC4 · предварительный релиз** | Исправление меню RC3; выборочный откат сохранён. Для тестирования на отдельной Windows-машине или ВМ со снимком. QoS в RC4 отключена. | [ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc4/NetTuner3.v3.5.1-rc4.zip) · [Релиз](https://github.com/NoMoreCries/NetTuner/releases/tag/v3.5.1-rc4) |
 
-[Все релизы](https://github.com/NoMoreCries/NetTuner/releases) · [Проверка RC3 на Windows PowerShell 5.1](https://github.com/NoMoreCries/NetTuner/actions/runs/49234737193)
+[Все релизы](https://github.com/NoMoreCries/NetTuner/releases) · [Проверка меню RC4 на Windows](https://github.com/NoMoreCries/NetTuner/actions/workflows/nettuner-windows-rc4.yml)
 
-> Проверка RC3 на Windows прошла для синтаксиса и 24 сценариев с подменой системных команд. Она не запускала интерфейс и не меняла настоящий сетевой адаптер. RC3 не заменяет основной релиз.
+> RC4 исправляет ошибку «Show-SimplePage не распознано». Не меняет основной релиз 3.5. Проверка меню не подтверждает реальное применение сетевых настроек или откат драйвера.
 
 ## Быстрый старт
 
@@ -38,6 +38,6 @@ NetTuner не гарантирует снижение пинга. Один ICMP-
 
 ## Сообщить о проблеме
 
-Открой [GitHub Issues](https://github.com/NoMoreCries/NetTuner/issues) и укажи версию NetTuner и Windows, тип подключения, шаги и ожидаемый результат. Журналы и замеры хранятся в `%ProgramData%NetTuner`. Перед публикацией убери личные данные, сетевые адреса и имена устройств. Не прикладывай конфигурации WireGuard с ключами.
+Открой [GitHub Issues](https://github.com/NoMoreCries/NetTuner/issues) и укажи версию NetTuner и Windows, тип подключения, шаги и ожидаемый результат. Журналы и замеры хранятся в `%ProgramData%\NetTuner`. Перед публикацией убери личные данные, сетевые адреса и имена устройств. Не прикладывай конфигурации WireGuard с ключами.
 
 **Разработка:** NoMoreCries · **Оригинальная идея:** tenshixgod
