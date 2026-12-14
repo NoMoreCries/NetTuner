@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+<title id="title">NetTuner 3 Ultimate</title><desc id="desc">Диагностика сети для Windows. Справа стилизованная линия сигнала, не реальные замеры.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0a1427"/><stop offset="1" stop-color="#182747"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#5eead4"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#9db8d8" stroke-opacity=".15"/></pattern></defs>
+<rect x="1" y="1" width="1198" height="278" rx="25" fill="url(#bg)" stroke="#526783" stroke-opacity=".7"/>
+<path d="M36 64h0 M58 50c-11 0-19 8-19 18s8 18 19 18 19-8 19-18-8-18-19-18z" fill="none" stroke="#5eead4" stroke-width="2"/><path d="m47 70 6-1 4-9 5 15 5-7h4" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="74" fill="#8fe8dd" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3">NETWORK DIAGNOSTICS  /  WINDOWS</text>
+<text x="39" y="153" fill="#f1f7ff" font-family="Arial, sans-serif" font-size="81" font-weight="700" letter-spacing="-3">NetTuner</text>
+<text x="42" y="192" fill="#c6d6ef" font-family="Arial, sans-serif" font-size="23">Диагностика и настройка сети</text>
+<text x="42" y="239" fill="#a7bfd9" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">PING   ·   JITTER   ·   PACKET LOSS   ·   DNS</text>
+<rect x="694" y="49" width="464" height="184" rx="16" fill="#0c192c" stroke="#425775"/>
+<rect x="711" y="66" width="430" height="148" rx="7" fill="url(#grid)"/>
+<path d="M725 175h52l28-28h29l29 29h34l24-62h35l27 38h38l26-23h47l29 13h20" fill="none" stroke="url(#line)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#10233a" stroke="#76ead9" stroke-width="3"><circle cx="805" cy="147" r="6"/><circle cx="921" cy="114" r="6"/><circle cx="1047" cy="129" r="6"/><circle cx="1139" cy="142" r="6"/></g></svg>
