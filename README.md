@@ -5,7 +5,7 @@
 ## Скачать
 
 - **[NetTuner 3.5](https://github.com/NoMoreCries/NetTuner/releases/tag/zxc)** — текущий основной релиз. [Скачать ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/zxc/NetTuner3.v3.5.zip).
-- **[NetTuner 3.5.1 RC1](https://github.com/NoMoreCries/NetTuner/releases/tag/v3.5.1-rc1)** — тестовое исправление ветки 3.5. [Скачать ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc1/NetTuner3.v3.5.1-rc1.zip). Проверены синтаксис и 56 сценариев с подменой Windows-команд; реальный запуск и откат на Windows ещё не проверены. Не используйте RC1 на основном ПК.
+- **[NetTuner 3.5.1 RC2](https://github.com/NoMoreCries/NetTuner/releases/tag/v3.5.1-rc2)** — тестовое исправление ветки 3.5. [Скачать ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc2/NetTuner3.v3.5.1-rc2.zip). Проверены синтаксис и 73 сценария с подменой Windows-команд; реальный запуск и откат на Windows ещё не проверены. Не используйте RC2 на основном ПК.
 - **[Все релизы](https://github.com/NoMoreCries/NetTuner/releases)** — история версий. Сборки с пометкой **Pre-release** предназначены для тестирования.
 
 Скачайте архив **NetTuner** из Assets, а не автоматически созданный Source code. Распакуйте ZIP полностью и запустите `NetTuner3_Ultimate.bat` из распакованной папки. Приложение использует Windows PowerShell и запрашивает права администратора. Для менеджера туннелей нужен отдельно установленный WireGuard для Windows.
