@@ -1,0 +1,34 @@
+name: NetTuner RC4 Windows navigation
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  windows-powershell:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v3.5.1-rc4'
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and verify the RC4 asset
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'nettuner-rc4.zip'
+          $url = 'https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc4/NetTuner3.v3.5.1-rc4.zip'
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne '8b29b15d0f371fe8293de2c690975b7e5a5d0956907aa45dfe2f971d6ddeeb3d') { throw 'RC4 ZIP checksum mismatch' }
+          Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $env:RUNNER_TEMP 'nettuner-rc4')
+      - name: Check startup and four WinForms navigation buttons
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'Expected Windows PowerShell 5.1' }
+          $test = Join-Path $env:RUNNER_TEMP 'nettuner-rc4/Test-LauncherNavigation.ps1'
+          & $test
+      - name: Check rollback regressions with mocks
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & (Join-Path $env:RUNNER_TEMP 'nettuner-rc4/Test-TrackedRollback.ps1')
