@@ -1,0 +1,30 @@
+name: NetTuner RC3 Windows checks
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  windows-powershell:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v3.5.1-rc3'
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and verify the RC3 asset
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'nettuner-rc3.zip'
+          $url = 'https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc3/NetTuner3.v3.5.1-rc3.zip'
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne '77b1f9c14ffa81c40170a59dcd17bb80637ce71daecca25af3f93df922a5f1c3') { throw 'RC3 archive checksum mismatch' }
+          Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $env:RUNNER_TEMP 'nettuner-rc3')
+      - name: Check Windows PowerShell 5.1 syntax and mocked rollback
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'Expected Windows PowerShell 5.1' }
+          Write-Host ('Windows PowerShell ' + $PSVersionTable.PSVersion)
+          $test = Join-Path $env:RUNNER_TEMP 'nettuner-rc3/Test-TrackedRollback.ps1'
+          & $test
