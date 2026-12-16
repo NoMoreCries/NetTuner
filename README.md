@@ -11,11 +11,8 @@
 | Версия | Кому подойдёт | Скачать |
 | --- | --- | --- |
 | **3.5 · основной релиз** | Для знакомства с проектом и диагностики. Начни с замера без изменений. | [ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/zxc/NetTuner3.v3.5.zip) · [Релиз](https://github.com/NoMoreCries/NetTuner/releases/tag/zxc) |
-| **3.5.1 RC4 · предварительный релиз** | Исправление меню RC3; выборочный откат сохранён. Для тестирования на отдельной Windows-машине или ВМ со снимком. QoS в RC4 отключена. | [ZIP](https://github.com/NoMoreCries/NetTuner/releases/download/v3.5.1-rc4/NetTuner3.v3.5.1-rc4.zip) · [Релиз](https://github.com/NoMoreCries/NetTuner/releases/tag/v3.5.1-rc4) |
 
-[Все релизы](https://github.com/NoMoreCries/NetTuner/releases) · [Проверка меню RC4 на Windows](https://github.com/NoMoreCries/NetTuner/actions/workflows/nettuner-windows-rc4.yml)
-
-> RC4 исправляет ошибку «Show-SimplePage не распознано». Не меняет основной релиз 3.5. Проверка меню не подтверждает реальное применение сетевых настроек или откат драйвера.
+[Все релизы](https://github.com/NoMoreCries/NetTuner/releases)
 
 ## Быстрый старт
 
